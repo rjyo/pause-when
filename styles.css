@@ -1,0 +1,197 @@
+/* Pause — Shared Editorial Design System */
+
+:root {
+  --font-serif: 'New York', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', system-ui, sans-serif;
+  --font-mono: 'SF Mono', ui-monospace, 'Menlo', monospace;
+
+  /* Default: Warm Obsidian Dark */
+  --bg: #0b0b0d;
+  --bg-elevated: #141418;
+  --bg-surface: rgba(255, 255, 255, 0.036);
+  --bg-surface-hover: rgba(255, 255, 255, 0.068);
+  --bg-input: rgba(255, 255, 255, 0.045);
+
+  --border: rgba(255, 255, 255, 0.085);
+  --border-strong: rgba(255, 255, 255, 0.16);
+
+  --text-primary: #f3efe7;
+  --text-secondary: #9c978e;
+  --text-muted: #65615b;
+
+  --accent: #e5b87a;
+  --accent-soft: rgba(229, 184, 122, 0.12);
+  --accent-border: rgba(229, 184, 122, 0.34);
+
+  --sage: #8fb3a2;
+  --sage-soft: rgba(143, 179, 162, 0.12);
+
+  --danger: #e28379;
+  --danger-soft: rgba(226, 131, 121, 0.12);
+
+  --cta-bg: #f3efe7;
+  --cta-text: #0e0e10;
+  --cta-hover: #ffffff;
+  --cta-shadow: 0 10px 30px -10px rgba(243, 239, 231, 0.25);
+
+  --glow-1: rgba(229, 184, 122, 0.12);
+  --glow-2: rgba(143, 179, 162, 0.08);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) {
+    --bg: #f6f3ec;
+    --bg-elevated: #fdfbf7;
+    --bg-surface: rgba(24, 22, 19, 0.032);
+    --bg-surface-hover: rgba(24, 22, 19, 0.064);
+    --bg-input: rgba(24, 22, 19, 0.04);
+
+    --border: rgba(24, 22, 19, 0.09);
+    --border-strong: rgba(24, 22, 19, 0.18);
+
+    --text-primary: #181613;
+    --text-secondary: #625d54;
+    --text-muted: #938c82;
+
+    --accent: #a86428;
+    --accent-soft: rgba(168, 100, 40, 0.1);
+    --accent-border: rgba(168, 100, 40, 0.3);
+
+    --sage: #3f725d;
+    --sage-soft: rgba(63, 114, 93, 0.11);
+
+    --danger: #b8483e;
+    --danger-soft: rgba(184, 72, 62, 0.1);
+
+    --cta-bg: #181613;
+    --cta-text: #f6f3ec;
+    --cta-hover: #2c2824;
+    --cta-shadow: 0 12px 30px -12px rgba(24, 22, 19, 0.35);
+
+    --glow-1: rgba(196, 126, 58, 0.13);
+    --glow-2: rgba(94, 140, 122, 0.09);
+  }
+}
+
+:root[data-theme='light'] {
+  --bg: #f6f3ec;
+  --bg-elevated: #fdfbf7;
+  --bg-surface: rgba(24, 22, 19, 0.032);
+  --bg-surface-hover: rgba(24, 22, 19, 0.064);
+  --bg-input: rgba(24, 22, 19, 0.04);
+
+  --border: rgba(24, 22, 19, 0.09);
+  --border-strong: rgba(24, 22, 19, 0.18);
+
+  --text-primary: #181613;
+  --text-secondary: #625d54;
+  --text-muted: #938c82;
+
+  --accent: #a86428;
+  --accent-soft: rgba(168, 100, 40, 0.1);
+  --accent-border: rgba(168, 100, 40, 0.3);
+
+  --sage: #3f725d;
+  --sage-soft: rgba(63, 114, 93, 0.11);
+
+  --danger: #b8483e;
+  --danger-soft: rgba(184, 72, 62, 0.1);
+
+  --cta-bg: #181613;
+  --cta-text: #f6f3ec;
+  --cta-hover: #2c2824;
+  --cta-shadow: 0 12px 30px -12px rgba(24, 22, 19, 0.35);
+
+  --glow-1: rgba(196, 126, 58, 0.13);
+  --glow-2: rgba(94, 140, 122, 0.09);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Reusable subtle icon button */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  transition: background 180ms var(--ease-out), color 180ms var(--ease-out), border-color 180ms var(--ease-out);
+}
+
+.icon-btn:hover {
+  background: var(--bg-surface-hover);
+  color: var(--text-primary);
+  border-color: var(--border);
+}
+
+.icon-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Custom thin scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 99px;
+}
