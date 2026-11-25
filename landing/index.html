@@ -1136,22 +1136,39 @@
     .waitlist-form {
       display: flex;
       gap: 8px;
+      align-items: stretch;
     }
 
     .waitlist-input {
-      flex: 1;
-      height: 44px;
-      padding: 0 15px;
+      flex: 1 1 auto;
+      height: 46px;
+      padding: 0 18px;
       border-radius: 999px;
       border: 1px solid var(--border-strong);
       background: var(--bg);
-      font-size: 13.5px;
+      color: var(--text-primary);
+      font-size: 14px;
+      line-height: 1.2;
       outline: none;
       min-width: 0;
+      -webkit-appearance: none;
+      appearance: none;
+      transition: border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out), background 160ms var(--ease-out);
+    }
+
+    .waitlist-input::placeholder {
+      color: var(--text-muted);
     }
 
     .waitlist-input:focus {
       border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .waitlist-form .btn-primary {
+      height: 46px;
+      padding: 0 22px;
+      flex-shrink: 0;
     }
 
     .waitlist-msg {
@@ -1468,12 +1485,14 @@
         gap: 10px;
       }
       .waitlist-input {
-        height: 46px;
+        flex: none;
+        height: 48px;
         width: 100%;
+        padding: 0 18px;
       }
       .waitlist-form .btn-primary {
         width: 100%;
-        min-height: 46px;
+        height: 48px;
       }
       .closing {
         padding: 72px 0 68px;
