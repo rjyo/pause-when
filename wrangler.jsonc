@@ -1,0 +1,17 @@
+{
+  "name": "pausewhen",
+  "compatibility_date": "2026-01-01",
+  "assets": {
+    "directory": "./web"
+  },
+  "routes": [
+    {
+      "pattern": "pausewhen.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.pausewhen.com",
+      "custom_domain": true
+    }
+  ]
+}

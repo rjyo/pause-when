@@ -40,6 +40,11 @@ This creates `dist/pause-extension-v<version>.zip` ready to upload in the [Chrom
 
 ## Deploying `pausewhen.com`
 
-Point Cloudflare Pages, Vercel, or Netlify to the `web/` directory (no build step required).
+Configured via [`wrangler.jsonc`](wrangler.jsonc) using Cloudflare Workers Static Assets (`web/`):
+
+```bash
+wrangler deploy
+```
+
 - Landing page: `https://pausewhen.com`
 - Privacy policy (for Chrome Web Store listing): `https://pausewhen.com/privacy.html`
