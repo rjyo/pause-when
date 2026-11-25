@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Privacy Policy — Pause | pausewhen.com</title>
+  <meta name="description" content="Privacy policy for the Pause Chrome extension. 100% local storage, zero data collection." />
+  <link rel="icon" type="image/png" href="assets/ink/logo-icon.png" />
+  <style>
+    :root {
+      --font-serif: 'New York', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', system-ui, sans-serif;
+      --font-mono: 'SF Mono', ui-monospace, 'Menlo', monospace;
+
+      --bg: #f6f2e8;
+      --bg-elevated: #fbf8f1;
+      --border: rgba(28, 26, 23, 0.11);
+      --text-primary: #1a1917;
+      --text-secondary: #5c564e;
+      --text-muted: #8c8579;
+      --accent: #b35f26;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111113;
+        --bg-elevated: #18181b;
+        --border: rgba(246, 242, 232, 0.09);
+        --text-primary: #f2ede3;
+        --text-secondary: #a29c91;
+        --text-muted: #6c675e;
+        --accent: #e0a86d;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 48px 24px 84px;
+    }
+
+    .back {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      margin-bottom: 40px;
+    }
+
+    .back:hover {
+      color: var(--text-primary);
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 12px;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(2rem, 5vw, 3rem);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      margin: 0 0 10px;
+    }
+
+    .updated {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      margin: 0 0 36px;
+    }
+
+    .summary {
+      padding: 20px 22px;
+      border-radius: 14px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      margin-bottom: 36px;
+      font-size: 15px;
+      color: var(--text-primary);
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 22px;
+      margin: 34px 0 10px;
+      letter-spacing: -0.015em;
+    }
+
+    p, li {
+      color: var(--text-secondary);
+      font-size: 15px;
+    }
+
+    ul {
+      padding-left: 20px;
+      margin: 10px 0 16px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      color: var(--text-primary);
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <a class="back" href="index.html">
+      <img src="assets/ink/logo-icon.png" alt="" width="24" height="24" />
+      <span>← Back to pausewhen.com</span>
+    </a>
+
+    <p class="eyebrow">Privacy Policy</p>
+    <h1>Your browsing stays yours.</h1>
+    <p class="updated">Effective date: November 2026</p>
+
+    <div class="summary">
+      <strong>Short version:</strong> Pause does not collect, transmit, sell, or share any personal data or browsing history. Everything stays locally in your Chrome browser.
+    </div>
+
+    <h2>Data stored by Pause</h2>
+    <p>Pause stores only the preferences you configure directly inside Chrome’s built-in extension storage:</p>
+    <ul>
+      <li>Your list of watched domains (e.g. <code>x.com</code>) and your custom “instead of…” focus prompts (in <code>chrome.storage.sync</code> so they sync with your Chrome profile if you use Chrome Sync).</li>
+      <li>Your theme preference, active timed passes, and today’s local pause count (in <code>chrome.storage.local</code> and <code>chrome.storage.session</code>).</li>
+    </ul>
+
+    <h2>No servers, no tracking, no analytics</h2>
+    <p>
+      Pause makes zero network requests to external servers. We do not use analytics scripts, telemetry, crash reporters, cookies, or third-party SDKs. Your browsing activity never leaves your device.
+    </p>
+
+    <h2>Why Pause requests browser permissions</h2>
+    <ul>
+      <li><code>webNavigation</code> and <code>tabs</code>: Used strictly locally to check whether a top-level navigation matches a domain on your watched list so Pause can display the prompt before the page loads, and to close or return the tab when you choose to refocus.</li>
+      <li><code>storage</code>: Used to save your watched sites, focus prompts, theme, and local daily pause count.</li>
+      <li><code>alarms</code>: Used to expire temporary timed passes (5m, 15m, 30m) and re-prompt if you are still on a watched site when time is up.</li>
+    </ul>
+
+    <h2>Contact</h2>
+    <p>
+      Questions about this policy? Reach out via <a href="https://pausewhen.com">pausewhen.com</a>.
+    </p>
+  </main>
+</body>
+</html>
