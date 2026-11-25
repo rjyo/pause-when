@@ -3,8 +3,10 @@ import {
   PASS_DURATIONS,
   getSettings,
   saveSettings,
+  getActivePasses,
   getTopicForSite,
   getDailyStats,
+  updateDailyStats,
   applyTheme,
   normalizeDomain,
 } from './shared.js';
@@ -131,38 +133,71 @@ async function handleSaveTopic(event) {
   closeTopicEditor();
 }
 
+function sendMessageWithTimeout(payload, timeoutMs = 500) {
+  return Promise.race([
+    chrome.runtime.sendMessage(payload).catch(() => null),
+    new Promise((resolve) => setTimeout(() => resolve(null), timeoutMs)),
+  ]);
+}
+
+function getSafeTargetUrl() {
+  if (targetUrl && (targetUrl.startsWith('http://') || targetUrl.startsWith('https://'))) {
+    return targetUrl;
+  }
+  return site ? `https://${site}/` : '';
+}
+
 async function handleRefocus() {
   if (isBusy) return;
   isBusy = true;
   shellEl.classList.add('leaving');
 
   setTimeout(async () => {
-    try {
-      await chrome.runtime.sendMessage({ type: 'REFOCUS_TAB' });
-    } catch {
+    const res = await sendMessageWithTimeout({ type: 'REFOCUS_TAB' }, 500);
+    if (!res?.ok) {
       window.close();
     }
   }, 190);
 }
 
 async function handleProceed(durationMs) {
-  if (isBusy || !targetUrl) return;
+  const destination = getSafeTargetUrl();
+  if (isBusy || !destination) return;
   isBusy = true;
-  shellEl.classList.add('leaving');
+
+  proceedLabelEl.textContent = `Opening ${site}…`;
+  durationRowEl.classList.remove('open');
 
   try {
-    await chrome.runtime.sendMessage({
+    if (durationMs > 0) {
+      // Write timed pass directly so navigation never stalls on service-worker wake-up
+      const passes = await getActivePasses();
+      const expiresAt = Date.now() + durationMs;
+      passes[site] = { expiresAt, durationMs };
+      await chrome.storage.local.set({ passes });
+      try {
+        await chrome.alarms.create(`pass-expiry:${site}`, { when: expiresAt });
+      } catch {
+        // Ignore if alarms API is unavailable
+      }
+      await updateDailyStats({ paused: -1, proceeded: 1 });
+    } else {
+      await sendMessageWithTimeout({
+        type: 'GRANT_PASS',
+        domain: site,
+        durationMs: 0,
+      }, 600);
+    }
+  } catch {
+    // Fallback to background handler if direct storage call fails
+    await sendMessageWithTimeout({
       type: 'GRANT_PASS',
       domain: site,
       durationMs,
-    });
-  } catch {
-    // Proceed anyway if message fails
+    }, 500);
   }
 
-  setTimeout(() => {
-    window.location.replace(targetUrl);
-  }, 150);
+  window.location.replace(destination);
 }
 
 function buildDurationButtons() {
