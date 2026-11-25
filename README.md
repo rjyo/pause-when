@@ -2,6 +2,9 @@
 
 A calm Chrome extension that gently pauses before opening distracting sites like `x.com` and asks if you’d rather be thinking about what matters most.
 
+- **Website:** https://pausewhen.com
+- **Chrome Web Store:** https://chromewebstore.google.com/detail/akknamdenfdbnodnbcfmjjclhjppopmo
+
 ## Monorepo structure
 
 ```
