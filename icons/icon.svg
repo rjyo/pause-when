@@ -1,53 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-  <defs>
-    <!-- Outer obsidian anodized frame -->
-    <linearGradient id="frame" x1="0%" y1="15%" x2="100%" y2="85%">
-      <stop offset="0%" stop-color="#D7AE70"/>
-      <stop offset="16%" stop-color="#5B482D"/>
-      <stop offset="42%" stop-color="#222126"/>
-      <stop offset="100%" stop-color="#0B0B0D"/>
-    </linearGradient>
-    <!-- Inner matte stone body -->
-    <linearGradient id="stone" x1="15%" y1="0%" x2="85%" y2="100%">
-      <stop offset="0%" stop-color="#232226"/>
-      <stop offset="55%" stop-color="#141417"/>
-      <stop offset="100%" stop-color="#0B0B0D"/>
-    </linearGradient>
-    <!-- Subtle warm directional rim inside -->
-    <radialGradient id="rimGlow" cx="18%" cy="22%" r="72%">
-      <stop offset="0%" stop-color="#E8BE7E" stop-opacity="0.2"/>
-      <stop offset="60%" stop-color="#E8BE7E" stop-opacity="0.03"/>
-      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
-    </radialGradient>
-    <!-- Brushed champagne-brass pillar face -->
-    <linearGradient id="brass" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#F7E4C1"/>
-      <stop offset="48%" stop-color="#DEB272"/>
-      <stop offset="100%" stop-color="#AE8044"/>
-    </linearGradient>
-    <!-- Subtle chamfer highlight on brass pillars -->
-    <linearGradient id="brassHighlight" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#FFF4DD" stop-opacity="0.75"/>
-      <stop offset="100%" stop-color="#7B5628" stop-opacity="0.45"/>
-    </linearGradient>
-  </defs>
-
-  <!-- Outer chamfered casing -->
-  <rect x="4" y="4" width="120" height="120" rx="30" fill="url(#frame)"/>
-  <!-- Inner stone recessed plate -->
-  <rect x="9.5" y="9.5" width="109" height="109" rx="25" fill="url(#stone)"/>
-  <rect x="9.5" y="9.5" width="109" height="109" rx="25" fill="url(#rimGlow)"/>
-  <rect x="10.25" y="10.25" width="107.5" height="107.5" rx="24.25" fill="none" stroke="#E5B87A" stroke-opacity="0.22" stroke-width="1.5"/>
-
-  <!-- Soft recess shadow beneath pillars -->
-  <rect x="40" y="37" width="16" height="58" rx="4.5" fill="#050506" opacity="0.65"/>
-  <rect x="74" y="37" width="16" height="58" rx="4.5" fill="#050506" opacity="0.65"/>
-
-  <!-- Left chamfered brushed-brass pillar -->
-  <rect x="39" y="35" width="16" height="58" rx="4" fill="url(#brass)"/>
-  <rect x="39.75" y="35.75" width="14.5" height="56.5" rx="3.25" fill="none" stroke="url(#brassHighlight)" stroke-width="1.5"/>
-
-  <!-- Right chamfered brushed-brass pillar -->
-  <rect x="73" y="35" width="16" height="58" rx="4" fill="url(#brass)"/>
-  <rect x="73.75" y="35.75" width="14.5" height="56.5" rx="3.25" fill="none" stroke="url(#brassHighlight)" stroke-width="1.5"/>
+  <!-- Warm archival paper colophon stamp -->
+  <rect x="6" y="6" width="116" height="116" rx="28" fill="#F6F2E8" stroke="#1C1B19" stroke-width="6.5"/>
+  <!-- Warm terracotta-ochre watercolor wash in the quiet gap -->
+  <path d="M55 31 C60 28 68 29 73 32 L74 96 C68 99 60 98 54 95 Z" fill="#D58F56" opacity="0.86"/>
+  <!-- Two charcoal sumi-ink pause pillars -->
+  <rect x="37" y="34" width="15" height="60" rx="2.5" fill="#1C1B19"/>
+  <rect x="76" y="34" width="15" height="60" rx="2.5" fill="#1C1B19"/>
 </svg>

@@ -1,4 +1,5 @@
 import {
+  ILLUSTRATIONS,
   PASS_DURATIONS,
   getSettings,
   saveSettings,
@@ -14,6 +15,8 @@ const rawSite = params.get('site') || 'x.com';
 const site = normalizeDomain(rawSite) || rawSite;
 
 const shellEl = document.getElementById('shell');
+const artSpotBtnEl = document.getElementById('artSpotBtn');
+const artSpotImgEl = document.getElementById('artSpotImg');
 const siteBadgeEl = document.getElementById('siteBadge');
 const siteNameEl = document.getElementById('siteName');
 const topicTriggerEl = document.getElementById('topicTrigger');
@@ -34,8 +37,46 @@ const targetPreviewEl = document.getElementById('targetPreview');
 const themeBtnEl = document.getElementById('themeBtn');
 
 let currentSettings = null;
+let currentArtIndex = 0;
 let isEditingTopic = false;
 let isBusy = false;
+
+function showIllustration(index, animate = false) {
+  if (!ILLUSTRATIONS.length) return;
+  currentArtIndex = ((index % ILLUSTRATIONS.length) + ILLUSTRATIONS.length) % ILLUSTRATIONS.length;
+  const item = ILLUSTRATIONS[currentArtIndex];
+  const src = typeof chrome !== 'undefined' && chrome.runtime?.getURL
+    ? chrome.runtime.getURL(item.file)
+    : item.file;
+
+  if (!animate) {
+    artSpotImgEl.src = src;
+    artSpotImgEl.alt = item.alt;
+    return;
+  }
+
+  artSpotImgEl.classList.add('fading');
+  setTimeout(() => {
+    artSpotImgEl.src = src;
+    artSpotImgEl.alt = item.alt;
+    artSpotImgEl.classList.remove('fading');
+  }, 160);
+}
+
+async function pickInitialIllustration() {
+  if (!ILLUSTRATIONS.length) return;
+  try {
+    const { lastIllustrationIndex = -1 } = await chrome.storage.local.get({ lastIllustrationIndex: -1 });
+    let nextIndex = Math.floor(Math.random() * ILLUSTRATIONS.length);
+    if (ILLUSTRATIONS.length > 1 && nextIndex === lastIllustrationIndex) {
+      nextIndex = (nextIndex + 1) % ILLUSTRATIONS.length;
+    }
+    showIllustration(nextIndex, false);
+    await chrome.storage.local.set({ lastIllustrationIndex: nextIndex });
+  } catch {
+    showIllustration(0, false);
+  }
+}
 
 function renderTopic(settings) {
   const { topic } = getTopicForSite(settings, site);
@@ -165,6 +206,7 @@ async function init() {
   }
 
   buildDurationButtons();
+  pickInitialIllustration();
 
   const [settings, stats, tabContext] = await Promise.all([
     getSettings(),
@@ -187,6 +229,15 @@ async function init() {
     openTopicEditor();
   }
 }
+
+artSpotBtnEl.addEventListener('click', async () => {
+  showIllustration(currentArtIndex + 1, true);
+  try {
+    await chrome.storage.local.set({ lastIllustrationIndex: currentArtIndex });
+  } catch {
+    // ignore
+  }
+});
 
 topicTriggerEl.addEventListener('click', openTopicEditor);
 editTopicLinkEl.addEventListener('click', openTopicEditor);

@@ -47,8 +47,8 @@
 
 @media (prefers-color-scheme: light) {
   :root:not([data-theme='dark']) {
-    --bg: #f6f3ec;
-    --bg-elevated: #fdfbf7;
+    --bg: #f6f2e8;
+    --bg-elevated: #fbf8f1;
     --bg-surface: rgba(24, 22, 19, 0.032);
     --bg-surface-hover: rgba(24, 22, 19, 0.064);
     --bg-input: rgba(24, 22, 19, 0.04);
@@ -81,8 +81,8 @@
 }
 
 :root[data-theme='light'] {
-  --bg: #f6f3ec;
-  --bg-elevated: #fdfbf7;
+  --bg: #f6f2e8;
+  --bg-elevated: #fbf8f1;
   --bg-surface: rgba(24, 22, 19, 0.032);
   --bg-surface-hover: rgba(24, 22, 19, 0.064);
   --bg-input: rgba(24, 22, 19, 0.04);

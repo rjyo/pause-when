@@ -13,70 +13,67 @@
     property="og:description"
     content="Pause gently intercepts distracting sites and asks if you want to spend your time there instead of what matters most."
   />
-  <meta property="og:image" content="assets/hero-stillness.jpg" />
-  <link
-    rel="icon"
-    type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='f' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23D7AE70'/%3E%3Cstop offset='0.3' stop-color='%23252429'/%3E%3Cstop offset='1' stop-color='%230B0B0D'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23F7E4C1'/%3E%3Cstop offset='1' stop-color='%23B48549'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='4' y='4' width='120' height='120' rx='30' fill='url(%23f)'/%3E%3Crect x='10' y='10' width='108' height='108' rx='24' fill='%23131316'/%3E%3Crect x='39' y='35' width='16' height='58' rx='4' fill='url(%23b)'/%3E%3Crect x='73' y='35' width='16' height='58' rx='4' fill='url(%23b)'/%3E%3C/svg%3E"
-  />
+  <meta property="og:image" content="assets/ink/hero.jpg" />
+  <link rel="icon" type="image/png" href="assets/ink/logo-icon.png" />
   <style>
     :root {
       --font-serif: 'New York', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
       --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', system-ui, sans-serif;
       --font-mono: 'SF Mono', ui-monospace, 'Menlo', monospace;
 
-      --bg: #0c0c0e;
-      --bg-elevated: #141418;
-      --bg-subtle: #18181c;
-      --bg-nav: rgba(12, 12, 14, 0.82);
+      /* Default: Warm Archival Cotton Paper (matches ink illustrations seamlessly) */
+      --bg: #f6f2e8;
+      --bg-elevated: #fbf8f1;
+      --bg-subtle: #ede7da;
+      --bg-nav: rgba(246, 242, 232, 0.88);
 
-      --border: rgba(255, 255, 255, 0.09);
-      --border-strong: rgba(255, 255, 255, 0.17);
+      --border: rgba(28, 26, 23, 0.11);
+      --border-strong: rgba(28, 26, 23, 0.22);
 
-      --text-primary: #f2ede4;
-      --text-secondary: #a19b91;
-      --text-muted: #69645c;
+      --text-primary: #1a1917;
+      --text-secondary: #5c564e;
+      --text-muted: #8c8579;
 
-      --accent: #e0b474;
-      --accent-soft: rgba(224, 180, 116, 0.12);
-      --accent-border: rgba(224, 180, 116, 0.34);
+      --accent: #b35f26;
+      --accent-soft: rgba(179, 95, 38, 0.1);
+      --accent-border: rgba(179, 95, 38, 0.34);
+
+      --sage: #426f5a;
+      --sage-soft: rgba(66, 111, 90, 0.11);
+
+      --cta-bg: #1a1917;
+      --cta-text: #f6f2e8;
+      --cta-hover: #302d28;
+
+      --shadow-soft: 0 24px 64px -32px rgba(26, 25, 23, 0.22);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    :root[data-theme='dark'] {
+      --bg: #111113;
+      --bg-elevated: #18181b;
+      --bg-subtle: #1f1f23;
+      --bg-nav: rgba(17, 17, 19, 0.86);
+
+      --border: rgba(246, 242, 232, 0.09);
+      --border-strong: rgba(246, 242, 232, 0.18);
+
+      --text-primary: #f2ede3;
+      --text-secondary: #a29c91;
+      --text-muted: #6c675e;
+
+      --accent: #e0a86d;
+      --accent-soft: rgba(224, 168, 109, 0.13);
+      --accent-border: rgba(224, 168, 109, 0.35);
 
       --sage: #8fb3a2;
       --sage-soft: rgba(143, 179, 162, 0.13);
 
-      --cta-bg: #f2ede4;
-      --cta-text: #101012;
+      --cta-bg: #f2ede3;
+      --cta-text: #111113;
       --cta-hover: #ffffff;
 
-      --plate-shadow: 0 36px 90px -30px rgba(0, 0, 0, 0.78);
-      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    :root[data-theme='light'] {
-      --bg: #f5f1e9;
-      --bg-elevated: #fcfaf5;
-      --bg-subtle: #ece6db;
-      --bg-nav: rgba(245, 241, 233, 0.86);
-
-      --border: rgba(24, 22, 19, 0.1);
-      --border-strong: rgba(24, 22, 19, 0.2);
-
-      --text-primary: #171512;
-      --text-secondary: #5e584f;
-      --text-muted: #8f887d;
-
-      --accent: #9c5b22;
-      --accent-soft: rgba(156, 91, 34, 0.09);
-      --accent-border: rgba(156, 91, 34, 0.32);
-
-      --sage: #386854;
-      --sage-soft: rgba(56, 104, 84, 0.11);
-
-      --cta-bg: #171512;
-      --cta-text: #f5f1e9;
-      --cta-hover: #2d2924;
-
-      --plate-shadow: 0 30px 76px -34px rgba(24, 22, 19, 0.28);
+      --shadow-soft: 0 32px 80px -30px rgba(0, 0, 0, 0.72);
     }
 
     *,
@@ -123,18 +120,18 @@
       max-width: 100%;
     }
 
-    /* Subtle paper grain across page */
+    /* Subtle archival paper tooth */
     .grain {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 60;
-      opacity: 0.024;
+      opacity: 0.025;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
     .container {
-      max-width: 1120px;
+      max-width: 1080px;
       margin: 0 auto;
       padding: 0 28px;
     }
@@ -168,7 +165,6 @@
       width: 30px;
       height: 30px;
       flex-shrink: 0;
-      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
     }
 
     .brand-lockup {
@@ -179,7 +175,7 @@
 
     .brand-name {
       font-family: var(--font-serif);
-      font-size: 20px;
+      font-size: 21px;
       letter-spacing: -0.02em;
       line-height: 1;
     }
@@ -188,7 +184,6 @@
       font-family: var(--font-mono);
       font-size: 11px;
       color: var(--text-muted);
-      letter-spacing: 0.01em;
     }
 
     .nav-links {
@@ -197,10 +192,6 @@
       gap: 28px;
       font-size: 13.5px;
       color: var(--text-secondary);
-    }
-
-    .nav-links a {
-      transition: color 150ms;
     }
 
     .nav-links a:hover {
@@ -263,97 +254,61 @@
       font-size: 14.5px;
     }
 
-    /* Buttons specifically for the dark photographic hero */
-    .btn-light {
+    .btn-outline {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 9px;
-      padding: 14px 24px;
+      gap: 8px;
+      padding: 13px 22px;
       border-radius: 999px;
-      border: none;
-      background: #f2ede4;
-      color: #101012;
-      font-size: 14.5px;
+      border: 1px solid var(--border-strong);
+      background: transparent;
+      color: var(--text-primary);
+      font-size: 14px;
       font-weight: 500;
-      letter-spacing: -0.01em;
-      transition: transform 180ms var(--ease-out), background 150ms;
+      transition: background 150ms, border-color 150ms, transform 180ms var(--ease-out);
     }
 
-    .btn-light:hover {
-      background: #ffffff;
+    .btn-outline:hover {
+      background: var(--bg-subtle);
       transform: translateY(-1px);
     }
 
-    .btn-ghost-light {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      padding: 14px 20px;
-      border-radius: 999px;
-      border: 1px solid rgba(242, 237, 228, 0.24);
-      background: rgba(12, 12, 14, 0.42);
-      backdrop-filter: blur(8px);
-      color: #f2ede4;
-      font-size: 14px;
-      font-weight: 500;
-      transition: background 150ms, border-color 150ms;
+    /* Ink Illustration Blending: seamless on light paper AND seamless chalk-on-obsidian in dark mode */
+    .ink-art {
+      mix-blend-mode: multiply;
+      filter: brightness(1.07) contrast(1.08);
     }
 
-    .btn-ghost-light:hover {
-      background: rgba(242, 237, 228, 0.1);
-      border-color: rgba(242, 237, 228, 0.42);
+    :root[data-theme='dark'] .ink-art {
+      mix-blend-mode: lighten;
+      filter: brightness(1.06) contrast(1.08) invert(1) hue-rotate(180deg) saturate(1.15);
     }
 
-    /* Editorial Full-Bleed Framed Hero Plate */
-    .hero-wrap {
-      padding: 28px 0 40px;
+    :root[data-theme='dark'] .colophon-stamp {
+      background: transparent;
+      border: none;
+      box-shadow: none;
     }
 
-    .hero-plate {
+    /* Editorial Ink Hero */
+    .hero {
+      padding: 56px 0 40px;
+    }
+
+    .hero-canvas {
       position: relative;
-      border-radius: 24px;
-      overflow: hidden;
-      min-height: 580px;
-      display: flex;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
       align-items: center;
-      background: #101012;
-      box-shadow: var(--plate-shadow);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      gap: 20px;
+      min-height: 490px;
     }
 
-    .hero-bg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: 68% center;
-      transform: scale(1.01);
-    }
-
-    /* Directional editorial scrim: deep matte readability on left, unobstructed sunlight on right */
-    .hero-scrim {
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(
-          95deg,
-          rgba(11, 11, 13, 0.9) 0%,
-          rgba(11, 11, 13, 0.78) 42%,
-          rgba(11, 11, 13, 0.24) 72%,
-          rgba(11, 11, 13, 0.08) 100%
-        ),
-        linear-gradient(180deg, rgba(11, 11, 13, 0.18) 0%, rgba(11, 11, 13, 0.4) 100%);
-    }
-
-    .hero-content {
+    .hero-copy-col {
       position: relative;
       z-index: 2;
-      padding: 64px 60px;
-      max-width: 610px;
-      color: #f2ede4;
+      padding: 20px 0;
     }
 
     .hero-kicker {
@@ -364,7 +319,7 @@
       font-size: 11px;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: #e0b474;
+      color: var(--accent);
       margin: 0 0 22px;
     }
 
@@ -372,40 +327,41 @@
       content: '';
       width: 22px;
       height: 1px;
-      background: #e0b474;
+      background: var(--accent);
       opacity: 0.7;
     }
 
-    .hero-content h1 {
+    .hero h1 {
       font-family: var(--font-serif);
       font-weight: 400;
-      font-size: clamp(2.65rem, 5.2vw, 4.15rem);
+      font-size: clamp(2.7rem, 5.2vw, 4.3rem);
       line-height: 1.07;
       letter-spacing: -0.028em;
       margin: 0 0 22px;
-      color: #f5f0e6;
+      max-width: 540px;
     }
 
-    .hero-content h1 em {
+    .hero h1 em {
       font-style: italic;
-      color: #e4ba7c;
+      color: var(--accent);
     }
 
-    .hero-copy {
-      font-size: 16.5px;
-      line-height: 1.62;
-      color: rgba(242, 237, 228, 0.78);
-      margin: 0 0 34px;
+    .hero-sub {
+      font-size: 17px;
+      line-height: 1.64;
+      color: var(--text-secondary);
+      margin: 0 0 32px;
       max-width: 470px;
     }
 
-    .hero-copy code {
+    .hero-sub code {
       font-family: var(--font-mono);
       font-size: 0.88em;
-      padding: 1px 6px;
-      border-radius: 5px;
-      background: rgba(242, 237, 228, 0.1);
-      color: #f5f0e6;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
     }
 
     .hero-cta-row {
@@ -413,19 +369,42 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 26px;
+      margin-bottom: 24px;
     }
 
     .hero-footnote {
       font-family: var(--font-mono);
       font-size: 11.5px;
-      color: rgba(242, 237, 228, 0.52);
-      letter-spacing: 0.02em;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .hero-art-col {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    /* Crop tightly to the right 58% illustration portion of hero.jpg while letting it breathe */
+    .hero-art-frame {
+      width: 100%;
+      max-width: 520px;
+      aspect-ratio: 1 / 0.94;
+      overflow: hidden;
+    }
+
+    .hero-art-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 96% center;
     }
 
     /* Interactive Demo Stage */
     .demo-section {
-      padding: 64px 0 96px;
+      padding: 56px 0 96px;
+      border-top: 1px solid var(--border);
     }
 
     .demo-header {
@@ -494,7 +473,7 @@
       border-radius: 20px;
       background: var(--bg-elevated);
       border: 1px solid var(--border-strong);
-      box-shadow: var(--plate-shadow);
+      box-shadow: var(--shadow-soft);
       overflow: hidden;
     }
 
@@ -567,8 +546,8 @@
 
     .demo-viewport {
       position: relative;
-      min-height: 470px;
-      background: var(--bg);
+      min-height: 460px;
+      background: var(--bg-elevated);
       padding: 24px 34px;
       display: flex;
       flex-direction: column;
@@ -580,6 +559,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .demo-site-pill {
@@ -668,7 +649,7 @@
       gap: 6px;
       padding: 6px 8px 6px 12px;
       border-radius: 10px;
-      background: var(--bg-elevated);
+      background: var(--bg);
       border: 1px solid var(--accent-border);
     }
 
@@ -683,6 +664,8 @@
       outline: none;
       font-size: 13.5px;
       min-width: 0;
+      -webkit-appearance: none;
+      appearance: none;
     }
 
     .demo-editor button {
@@ -693,6 +676,7 @@
       color: var(--cta-text);
       font-size: 12px;
       font-weight: 500;
+      flex-shrink: 0;
     }
 
     .demo-hint {
@@ -721,7 +705,7 @@
 
     .demo-proceed-btn:hover {
       color: var(--text-secondary);
-      background: var(--bg-elevated);
+      background: var(--bg-subtle);
     }
 
     .demo-durations {
@@ -747,7 +731,7 @@
       padding: 6px 12px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: var(--bg-elevated);
+      background: var(--bg);
       color: var(--text-secondary);
       font-size: 12px;
       transition: all 150ms;
@@ -793,7 +777,7 @@
       background: var(--sage);
     }
 
-    /* Editorial Magazine Spreads (replaces generic card grids) */
+    /* Editorial Magazine Spreads */
     .spread {
       padding: 96px 0;
       border-top: 1px solid var(--border);
@@ -801,7 +785,7 @@
 
     .spread-grid {
       display: grid;
-      grid-template-columns: 1.08fr 0.92fr;
+      grid-template-columns: 1.05fr 0.95fr;
       gap: 64px;
       align-items: center;
     }
@@ -812,35 +796,32 @@
     }
 
     .spread-grid.reverse {
-      grid-template-columns: 0.92fr 1.08fr;
+      grid-template-columns: 0.95fr 1.05fr;
     }
 
-    .photo-figure {
+    .art-figure {
       margin: 0;
     }
 
-    .photo-frame {
-      border-radius: 18px;
+    .art-frame {
       overflow: hidden;
-      border: 1px solid var(--border);
-      box-shadow: var(--plate-shadow);
-      background: #101012;
+      border-radius: 16px;
       aspect-ratio: 4 / 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .photo-frame img {
+    .art-frame img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      transition: transform 700ms var(--ease-out);
+      object-fit: contain;
     }
 
-    .photo-frame:hover img {
-      transform: scale(1.025);
-    }
-
-    .photo-caption {
-      margin-top: 13px;
+    .art-caption {
+      margin-top: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -858,7 +839,6 @@
       margin: 18px 0 32px;
     }
 
-    /* Numbered Hairline Manifesto List */
     .rule-list {
       border-top: 1px solid var(--border);
     }
@@ -893,7 +873,7 @@
       line-height: 1.55;
     }
 
-    /* Realistic Extension Popup Showcase (Spread 02) */
+    /* Realistic Extension Popup Showcase */
     .popup-stage {
       padding: 36px;
       border-radius: 20px;
@@ -908,9 +888,9 @@
       width: 100%;
       max-width: 360px;
       border-radius: 16px;
-      background: var(--bg);
+      background: var(--bg-elevated);
       border: 1px solid var(--border-strong);
-      box-shadow: var(--plate-shadow);
+      box-shadow: var(--shadow-soft);
       padding: 18px;
       display: flex;
       flex-direction: column;
@@ -944,7 +924,7 @@
     .popup-mock-row {
       padding: 10px 12px;
       border-radius: 11px;
-      background: var(--bg-elevated);
+      background: var(--bg);
       border: 1px solid var(--border);
       display: flex;
       flex-direction: column;
@@ -1116,25 +1096,6 @@
       flex-shrink: 0;
     }
 
-    .btn-outline {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      padding: 13px 20px;
-      border-radius: 999px;
-      border: 1px solid var(--border-strong);
-      background: transparent;
-      color: var(--text-primary);
-      font-size: 14px;
-      font-weight: 500;
-      transition: background 150ms, border-color 150ms;
-    }
-
-    .btn-outline:hover {
-      background: var(--bg-subtle);
-    }
-
     .waitlist-form {
       display: flex;
       gap: 8px;
@@ -1155,7 +1116,7 @@
       min-width: 0;
       -webkit-appearance: none;
       appearance: none;
-      transition: border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out), background 160ms var(--ease-out);
+      transition: border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
     }
 
     .waitlist-input::placeholder {
@@ -1180,29 +1141,26 @@
       min-height: 18px;
     }
 
-    /* Sculpted Hardware Emblem Closing */
+    /* Closing with Hand-Drawn Colophon Stamp */
     .closing {
-      padding: 108px 0 96px;
+      padding: 104px 0 92px;
       text-align: center;
       border-top: 1px solid var(--border);
     }
 
-    .emblem-object {
-      width: 112px;
-      height: 112px;
-      margin: 0 auto 28px;
-      border-radius: 26px;
+    .colophon-stamp {
+      width: 118px;
+      height: 118px;
+      margin: 0 auto 24px;
       overflow: hidden;
-      border: 1px solid var(--border-strong);
-      box-shadow: 0 24px 54px -16px rgba(0, 0, 0, 0.55);
-      background: #0e0e11;
+      border-radius: 22px;
     }
 
-    .emblem-object img {
+    .colophon-stamp img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transform: scale(1.26);
+      transform: scale(1.72);
     }
 
     .closing h2 {
@@ -1245,16 +1203,30 @@
     .footer-links {
       display: flex;
       gap: 22px;
+      flex-wrap: wrap;
     }
 
     .footer-links a:hover {
       color: var(--text-primary);
     }
 
+    /* Responsive Breakpoints */
     @media (max-width: 900px) {
       .nav-links { display: none; }
-      .hero-plate { min-height: 500px; }
-      .hero-content { padding: 48px 36px; }
+      .hero { padding: 36px 0 44px; }
+      .hero-canvas {
+        grid-template-columns: 1fr;
+        min-height: 0;
+        gap: 24px;
+      }
+      .hero-art-col {
+        order: -1;
+        justify-content: center;
+      }
+      .hero-art-frame {
+        max-width: 420px;
+        aspect-ratio: 1.15 / 1;
+      }
       .spread { padding: 72px 0; }
       .spread-grid,
       .spread-grid.reverse,
@@ -1262,7 +1234,6 @@
         grid-template-columns: 1fr;
         gap: 36px;
       }
-      /* Keep consistent text-first -> visual rhythm on mobile/tablet */
       .spread-grid:not(.reverse) .editorial-text {
         order: -1;
       }
@@ -1272,51 +1243,6 @@
     }
 
     @media (max-width: 720px) {
-      /* Turn hero into a clean editorial vertical plate so photo & copy both breathe */
-      .hero-wrap {
-        padding: 16px 0 24px;
-      }
-      .hero-plate {
-        min-height: 0;
-        flex-direction: column;
-        align-items: stretch;
-        border-radius: 20px;
-      }
-      .hero-bg {
-        position: relative;
-        width: 100%;
-        height: 240px;
-        object-position: 84% 62%;
-        transform: none;
-        display: block;
-      }
-      .hero-scrim {
-        top: 0;
-        bottom: auto;
-        height: 242px;
-        background: linear-gradient(
-          180deg,
-          rgba(16, 16, 18, 0.06) 0%,
-          rgba(16, 16, 18, 0.22) 60%,
-          #101012 100%
-        );
-      }
-      .hero-content {
-        padding: 20px 24px 32px;
-        max-width: none;
-        background: #101012;
-      }
-      .hero-kicker {
-        margin-bottom: 14px;
-      }
-      .hero-content h1 {
-        font-size: clamp(2.15rem, 8.8vw, 2.9rem);
-        margin-bottom: 14px;
-      }
-      .hero-copy {
-        font-size: 15px;
-        margin-bottom: 24px;
-      }
       .demo-header {
         align-items: flex-start;
         gap: 16px;
@@ -1359,18 +1285,29 @@
         font-size: 12.5px;
         white-space: nowrap;
       }
-      .hero-bg,
-      .hero-scrim {
-        height: 215px;
+      .hero {
+        padding: 18px 0 36px;
       }
-      .hero-content {
-        padding: 16px 20px 26px;
+      .hero-canvas {
+        gap: 12px;
       }
-      .hero-content h1 {
-        font-size: clamp(2rem, 8.2vw, 2.75rem);
+      .hero-art-frame {
+        max-width: 340px;
+        aspect-ratio: 1.12 / 1;
       }
-      .hero-footnote {
-        line-height: 1.55;
+      .hero-copy-col {
+        padding: 6px 0;
+      }
+      .hero-kicker {
+        margin-bottom: 14px;
+      }
+      .hero h1 {
+        font-size: clamp(2.1rem, 8.6vw, 2.85rem);
+        margin-bottom: 14px;
+      }
+      .hero-sub {
+        font-size: 15.5px;
+        margin-bottom: 24px;
       }
       .hero-cta-row {
         flex-direction: column;
@@ -1378,14 +1315,13 @@
         gap: 10px;
         margin-bottom: 18px;
       }
-      .btn-light,
-      .btn-ghost-light {
+      .hero-cta-row .btn-primary,
+      .hero-cta-row .btn-outline {
         width: 100%;
-        min-height: 46px;
-        padding: 12px 18px;
+        min-height: 48px;
       }
       .demo-section {
-        padding: 36px 0 56px;
+        padding: 40px 0 56px;
       }
       .browser-frame {
         border-radius: 16px;
@@ -1406,10 +1342,6 @@
         padding: 16px 16px 18px;
         min-height: 390px;
       }
-      .demo-top {
-        gap: 8px;
-        flex-wrap: wrap;
-      }
       .demo-center {
         margin: 22px auto 16px;
       }
@@ -1420,14 +1352,9 @@
       .demo-editor {
         max-width: 100%;
       }
-      /* Prevent iOS Safari input auto-zoom */
       .demo-editor input,
       .waitlist-input {
         font-size: 16px;
-      }
-      .demo-editor button {
-        flex-shrink: 0;
-        min-height: 34px;
       }
       .demo-actions {
         margin-top: 24px;
@@ -1447,10 +1374,7 @@
       .spread {
         padding: 56px 0;
       }
-      .photo-frame {
-        border-radius: 14px;
-      }
-      .photo-caption {
+      .art-caption {
         flex-direction: column;
         align-items: flex-start;
         gap: 3px;
@@ -1499,11 +1423,10 @@
       .closing {
         padding: 72px 0 68px;
       }
-      .emblem-object {
-        width: 88px;
-        height: 88px;
-        border-radius: 21px;
-        margin-bottom: 22px;
+      .colophon-stamp {
+        width: 96px;
+        height: 96px;
+        margin-bottom: 20px;
       }
       .closing .btn-primary.lg {
         width: 100%;
@@ -1521,39 +1444,11 @@
 <body>
   <div class="grain" aria-hidden="true"></div>
 
-  <!-- Shared SVG definitions for crisp chamfered Pause mark -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <defs>
-      <linearGradient id="pwFrame" x1="0%" y1="15%" x2="100%" y2="85%">
-        <stop offset="0%" stop-color="#D7AE70" />
-        <stop offset="22%" stop-color="#4A3B24" />
-        <stop offset="50%" stop-color="#222126" />
-        <stop offset="100%" stop-color="#0B0B0D" />
-      </linearGradient>
-      <linearGradient id="pwStone" x1="15%" y1="0%" x2="85%" y2="100%">
-        <stop offset="0%" stop-color="#232226" />
-        <stop offset="100%" stop-color="#0D0D10" />
-      </linearGradient>
-      <linearGradient id="pwBrass" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#F7E4C1" />
-        <stop offset="50%" stop-color="#DEB272" />
-        <stop offset="100%" stop-color="#AE8044" />
-      </linearGradient>
-      <symbol id="pause-mark" viewBox="0 0 128 128">
-        <rect x="4" y="4" width="120" height="120" rx="30" fill="url(#pwFrame)" />
-        <rect x="10" y="10" width="108" height="108" rx="24" fill="url(#pwStone)" />
-        <rect x="10.75" y="10.75" width="106.5" height="106.5" rx="23.25" fill="none" stroke="#E5B87A" stroke-opacity="0.24" stroke-width="1.5" />
-        <rect x="39" y="35" width="16" height="58" rx="4" fill="url(#pwBrass)" />
-        <rect x="73" y="35" width="16" height="58" rx="4" fill="url(#pwBrass)" />
-      </symbol>
-    </defs>
-  </svg>
-
   <!-- Navigation -->
   <div class="nav-wrap">
     <nav class="container nav">
       <a href="#" class="brand">
-        <svg class="brand-svg" aria-hidden="true"><use href="#pause-mark" /></svg>
+        <img src="assets/ink/logo-icon.png" class="brand-svg" alt="" width="30" height="30" />
         <div class="brand-lockup">
           <span class="brand-name">Pause</span>
           <span class="brand-domain">pausewhen.com</span>
@@ -1567,7 +1462,7 @@
       </div>
 
       <div class="nav-actions">
-        <button type="button" class="theme-btn" id="themeToggle" title="Switch theme" aria-label="Switch theme">
+        <button type="button" class="theme-btn" id="themeToggle" title="Switch light / dark theme" aria-label="Switch theme">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
@@ -1578,27 +1473,20 @@
     </nav>
   </div>
 
-  <!-- Editorial Hero Plate -->
-  <header class="hero-wrap">
+  <!-- Editorial Hand-Drawn Hero -->
+  <header class="hero">
     <div class="container">
-      <div class="hero-plate">
-        <img
-          src="assets/hero-stillness.jpg"
-          alt="Sunlit walnut desk with stoneware espresso cup, linen notebook, and brass pen"
-          class="hero-bg"
-        />
-        <div class="hero-scrim" aria-hidden="true"></div>
-
-        <div class="hero-content">
+      <div class="hero-canvas">
+        <div class="hero-copy-col">
           <p class="hero-kicker">Chrome extension · pausewhen.com</p>
           <h1>A quiet moment before you <em>lose an hour.</em></h1>
-          <p class="hero-copy">
-            Pause intercepts impulse tabs like <code>x.com</code> before the feed loads — asking if
-            you want to spend your time there instead of what actually matters right now.
+          <p class="hero-sub">
+            Pause gently steps in front of impulse tabs like <code>x.com</code> before the feed loads —
+            asking if you’d rather be thinking about what actually matters right now.
           </p>
 
           <div class="hero-cta-row">
-            <a href="#pricing" class="btn-light">
+            <a href="#pricing" class="btn-primary lg">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="12" cy="12" r="10"></circle>
                 <circle cx="12" cy="12" r="4"></circle>
@@ -1608,10 +1496,20 @@
               </svg>
               <span>Add to Chrome — Free</span>
             </a>
-            <a href="#demo" class="btn-ghost-light">Try it live ↓</a>
+            <a href="#demo" class="btn-outline">Try the live prompt ↓</a>
           </div>
 
           <div class="hero-footnote">Chrome · Arc · Brave · Edge — 100% local, zero tracking</div>
+        </div>
+
+        <div class="hero-art-col">
+          <div class="hero-art-frame ink-plate">
+            <img
+              src="assets/ink/hero.jpg"
+              alt="Hand-drawn ink illustration of a tangled swirl from a coffee cup calming at two terracotta pause bars into a gliding paper bird"
+              class="ink-art"
+            />
+          </div>
         </div>
       </div>
     </div>
@@ -1643,7 +1541,7 @@
             <span id="demoAddress">https://x.com/home</span>
           </div>
           <div class="ext-indicator">
-            <svg width="18" height="18" aria-hidden="true"><use href="#pause-mark" /></svg>
+            <img src="assets/ink/logo-icon.png" alt="" width="18" height="18" />
             <span>Pause</span>
           </div>
         </div>
@@ -1699,21 +1597,22 @@
     </div>
   </section>
 
-  <!-- Spread 01: Architecture of a Pause -->
+  <!-- Spread 01: Threshold Illustration -->
   <section class="spread" id="philosophy">
     <div class="container">
       <div class="spread-grid">
-        <figure class="photo-figure">
-          <div class="photo-frame">
+        <figure class="art-figure">
+          <div class="art-frame ink-plate">
             <img
-              src="assets/calm-architecture.jpg"
-              alt="Minimalist concrete gallery monoliths framing a single vertical shaft of golden sunlight"
+              src="assets/ink/threshold.jpg"
+              alt="Hand-drawn ink illustration showing a tangled scribble passing through two pause pillars and unwinding into a single calm line toward a rising sun and open book"
+              class="ink-art"
               loading="lazy"
             />
           </div>
-          <figcaption class="photo-caption">
+          <figcaption class="art-caption">
             <span>Fig. 01 — The threshold</span>
-            <span>Stillness between impulse and action</span>
+            <span>Untangling autopilot in two seconds</span>
           </figcaption>
         </figure>
 
@@ -1721,7 +1620,7 @@
           <p class="eyebrow">How it works</p>
           <h2 class="section-h2">Autopilot takes 400ms. Intention asks for two seconds.</h2>
           <p class="lead">
-            Hard blockers make you feel policed, so you disable them. Pause simply puts a calm doorway in front of your reflex tabs — before a single headline or autoplay video grabs you.
+            Hard blockers make you feel policed, so you turn them off. Pause simply draws a quiet doorway in front of your reflex tabs — before a single headline or autoplay video grabs you.
           </p>
 
           <div class="rule-list">
@@ -1768,7 +1667,7 @@
               <span class="rule-num">01</span>
               <div>
                 <h3>Edit inline or from the toolbar</h3>
-                <p>Click directly on the amber phrase on any pause screen, or adjust every site from the sleek toolbar popup.</p>
+                <p>Click directly on the highlighted phrase on any pause screen, or adjust every site from the sleek toolbar popup.</p>
               </div>
             </div>
             <div class="rule-item">
@@ -1785,7 +1684,7 @@
           <div class="popup-mock" aria-label="Pause extension popup preview">
             <div class="popup-mock-head">
               <div class="popup-mock-brand">
-                <svg width="24" height="24" aria-hidden="true"><use href="#pause-mark" /></svg>
+                <img src="assets/ink/logo-icon.png" alt="" width="24" height="24" />
                 <span>Pause</span>
               </div>
               <span class="popup-pill-on">Active</span>
@@ -1818,7 +1717,7 @@
     </div>
   </section>
 
-  <!-- Spread 03: Conscious Timed Passes & Honest Counting -->
+  <!-- Spread 03: Hand-Drawn Hourglass & Honest Counting -->
   <section class="spread">
     <div class="container">
       <div class="spread-grid">
@@ -1849,15 +1748,16 @@
           </div>
         </div>
 
-        <figure class="photo-figure">
-          <div class="photo-frame">
+        <figure class="art-figure">
+          <div class="art-frame ink-plate">
             <img
-              src="assets/time-reclaimed.jpg"
-              alt="Minimalist smoked-glass and brushed-brass hourglass on dark slate in warm directional light"
+              src="assets/ink/hourglass.jpg"
+              alt="Hand-drawn pen-and-ink illustration of a minimalist glass hourglass with terracotta sand resting on two stacked hardcover books"
+              class="ink-art"
               loading="lazy"
             />
           </div>
-          <figcaption class="photo-caption">
+          <figcaption class="art-caption">
             <span>Fig. 02 — Conscious time</span>
             <span>Re-locks when your window ends</span>
           </figcaption>
@@ -1894,7 +1794,7 @@
               <li><span class="check">✓</span><span>100% local, zero account required</span></li>
             </ul>
           </div>
-          <a href="#demo" class="btn-outline">Add to Chrome — Free</a>
+          <a href="#demo" class="btn-outline" style="width: 100%;">Add to Chrome — Free</a>
         </div>
 
         <div class="price-col pro">
@@ -1935,11 +1835,16 @@
     </div>
   </section>
 
-  <!-- Closing with Physical Sculpted Hardware Emblem -->
+  <!-- Closing with Hand-Drawn Colophon Stamp -->
   <section class="closing">
     <div class="container">
-      <div class="emblem-object">
-        <img src="assets/logo-emblem.jpg" alt="Pause brushed brass and obsidian emblem" loading="lazy" />
+      <div class="colophon-stamp">
+        <img
+          src="assets/ink/logo.jpg"
+          alt="Hand-inked Pause colophon stamp emblem"
+          class="ink-art"
+          loading="lazy"
+        />
       </div>
       <h2>Your attention is worth a <em>two-second pause.</em></h2>
       <p>Install in seconds. Customize for x.com and anywhere else you drift.</p>
@@ -1960,12 +1865,11 @@
 
   <script>
     const root = document.documentElement;
-    if (window.matchMedia('(prefers-color-scheme: light)').matches) {
-      root.dataset.theme = 'light';
+    if (new URLSearchParams(window.location.search).get('theme') === 'dark') {
+      root.dataset.theme = 'dark';
     }
-
     document.getElementById('themeToggle').addEventListener('click', () => {
-      root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
     });
 
     const demoData = {

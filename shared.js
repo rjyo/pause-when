@@ -7,6 +7,13 @@ export const DEFAULT_SETTINGS = {
   repromptOnExpiry: true,
 };
 
+export const ILLUSTRATIONS = [
+  { file: 'illustrations/01-threshold.jpg', alt: 'Tangled lines unwinding through a quiet pause doorway' },
+  { file: 'illustrations/02-hourglass.jpg', alt: 'Hand-drawn glass hourglass resting on two books' },
+  { file: 'illustrations/03-origami-bird.jpg', alt: 'Origami crane rising from an open sketchbook' },
+  { file: 'illustrations/04-desk-pause.jpg', alt: 'Quiet desk corner with coffee, notebook, and pause bars' },
+];
+
 export const PASS_DURATIONS = [
   { id: '5m', label: '5 min', ms: 5 * 60 * 1000 },
   { id: '15m', label: '15 min', ms: 15 * 60 * 1000 },
