@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    background: #f6f2e8 url('../../web/assets/ink/hero.jpg') no-repeat right center / cover;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;
+    color: #1a1917;
+    -webkit-font-smoothing: antialiased;
+  }
+  .copy { position: absolute; left: 80px; top: 0; bottom: 0; width: 640px;
+    display: flex; flex-direction: column; justify-content: center; }
+  .brand { display: flex; align-items: center; gap: 16px; margin-bottom: 44px; }
+  .brand img { width: 56px; height: 56px; border-radius: 14px; }
+  .brand span { font-family: 'New York', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif; font-size: 34px; }
+  h1 { font-family: 'New York', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+    font-weight: 400; font-size: 68px; line-height: 1.06; letter-spacing: -0.028em; margin: 0 0 28px; }
+  h1 em { color: #b35f26; white-space: nowrap; }
+  p { font-size: 24px; line-height: 1.5; color: #5c564e; margin: 0 0 40px; max-width: 520px; }
+  .url { font-family: 'SF Mono', ui-monospace, Menlo, monospace; font-size: 17px;
+    letter-spacing: 0.16em; text-transform: uppercase; color: #b35f26;
+    display: flex; align-items: center; gap: 12px; }
+  .url::before { content: ''; width: 28px; height: 1px; background: #b35f26; opacity: .7; }
+</style>
+</head>
+<body>
+  <div class="copy">
+    <div class="brand"><img src="../../web/assets/ink/logo-icon.png" alt="" /><span>Pause</span></div>
+    <h1>A quiet moment before you <em>lose an hour.</em></h1>
+    <p>A calm Chrome extension that steps in before distracting sites load.</p>
+    <div class="url">Free for Chrome · pausewhen.com</div>
+  </div>
+</body>
+</html>
